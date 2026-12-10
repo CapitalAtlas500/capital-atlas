@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://capitalatlas500.github.io/capital-atlas/sitemap.xml
