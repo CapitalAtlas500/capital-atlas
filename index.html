@@ -16,13 +16,16 @@
   .logo { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: #d4a017; color: #0a1f44; font-size: 28px; font-weight: 800; letter-spacing: -1px; }
   h1 { color: #fff; font-size: 30px; line-height: 1.25; margin: 20px 0 8px; }
   header p { color: #c9d4e8; font-size: 17px; }
+  .lang-switch { text-align: center; margin-top: 20px; }
+  .lang-switch button { display: inline-block; width: auto; margin: 0 4px; padding: 8px 18px; font-size: 14px; font-weight: 700; color: #c9d4e8; background: transparent; border: 1px solid #3a4f78; border-radius: 20px; cursor: pointer; }
+  .lang-switch button.active { color: #0a1f44; background: #d4a017; border-color: #d4a017; }
   .card { background: #fff; border-radius: 16px; padding: 28px 24px; margin-top: 28px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
   .card h2 { color: #0a1f44; font-size: 22px; margin-bottom: 12px; }
   .code-box { background: #f6f1de; border: 2px dashed #d4a017; border-radius: 12px; text-align: center; padding: 20px 12px; margin: 16px 0; }
   .code-box small { display: block; color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
   .code { font-size: 44px; font-weight: 800; letter-spacing: 6px; color: #0a1f44; }
-  button { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 16px; font-weight: 700; color: #0a1f44; background: #d4a017; border: none; border-radius: 10px; cursor: pointer; }
-  button:hover { background: #e0b32a; }
+  .copy-btn { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 16px; font-weight: 700; color: #0a1f44; background: #d4a017; border: none; border-radius: 10px; cursor: pointer; }
+  .copy-btn:hover { background: #e0b32a; }
   .btn-link { display: block; text-align: center; margin-top: 12px; padding: 14px; font-size: 16px; font-weight: 700; color: #fff; background: #0a1f44; border-radius: 10px; text-decoration: none; }
   ol { padding-left: 22px; }
   ol li { margin: 10px 0; }
@@ -31,49 +34,74 @@
   ul.feats li { margin: 10px 0; font-size: 16px; }
   .social { text-align: center; margin-top: 28px; }
   .social a { color: #d4a017; font-weight: 700; text-decoration: none; margin: 0 12px; }
-  .en { color: #c9d4e8; text-align: center; font-size: 14px; margin-top: 32px; }
-  .en b { color: #fff; }
   footer { text-align: center; color: #7e8ba3; font-size: 13px; margin-top: 32px; }
+  [data-lang] { display: none; }
+  [data-lang].show { display: block; }
+  span[data-lang].show { display: inline; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo">CA</div>
-    <h1>Ganhe 1 bilhão de tokens grátis no Muse</h1>
-    <p>Finanças, viagens e curiosidades — com um assistente de IA ao seu lado.</p>
+    <h1 data-lang="pt" class="show">Ganhe 1 bilhão de tokens grátis no Muse</h1>
+    <h1 data-lang="en">Get 1 billion free tokens on Muse</h1>
+    <p data-lang="pt" class="show">Finanças, viagens e curiosidades — com um assistente de IA ao seu lado.</p>
+    <p data-lang="en">Finance, travel and curiosities — with an AI assistant by your side.</p>
+    <div class="lang-switch">
+      <button id="btn-pt" onclick="setLang('pt')">Português</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
   </header>
 
   <div class="card">
-    <h2>Seu código de convite</h2>
-    <p>Use o código abaixo ao criar a sua conta no Muse. Você e eu ganhamos 1 bilhão de tokens cada um.</p>
+    <h2 data-lang="pt" class="show">Seu código de convite</h2>
+    <h2 data-lang="en">Your invite code</h2>
+    <p data-lang="pt" class="show">Use o código abaixo ao criar a sua conta no Muse. Você e eu ganhamos 1 bilhão de tokens cada um.</p>
+    <p data-lang="en">Use the code below when you create your Muse account. You and I each get 1 billion tokens.</p>
     <div class="code-box">
-      <small>Código</small>
+      <small data-lang="pt" class="show">Código</small>
+      <small data-lang="en">Code</small>
       <span class="code" id="code">G6BXE1</span>
-      <button onclick="copyCode()" id="copyBtn">Copiar código</button>
+      <button class="copy-btn" onclick="copyCode()" id="copyBtn">Copiar código</button>
     </div>
-    <a class="btn-link" href="https://muse.ai/join" target="_blank" rel="noopener">Criar conta no Muse →</a>
+    <a class="btn-link" href="https://muse.ai/join" target="_blank" rel="noopener"><span data-lang="pt" class="show">Criar conta no Muse →</span><span data-lang="en">Create your Muse account →</span></a>
   </div>
 
   <div class="card">
-    <h2>Como resgatar</h2>
-    <ol>
+    <h2 data-lang="pt" class="show">Como resgatar</h2>
+    <h2 data-lang="en">How to redeem</h2>
+    <ol data-lang="pt" class="show">
       <li>Crie a sua conta em <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a></li>
       <li>Copie o código <b>G6BXE1</b></li>
       <li>No Muse, vá em Configurações → Resgatar token</li>
       <li>Cole o código e confirme</li>
     </ol>
-    <div class="warn">⚠️ O resgate só funciona em até <b>48 horas depois de criar a conta</b>. Depois desse prazo o código expira para você.</div>
+    <ol data-lang="en">
+      <li>Create your account at <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a></li>
+      <li>Copy the code <b>G6BXE1</b></li>
+      <li>In Muse, go to Settings → Redeem token</li>
+      <li>Paste the code and confirm</li>
+    </ol>
+    <div class="warn"><span data-lang="pt" class="show">⚠️ O resgate só funciona em até <b>48 horas depois de criar a conta</b>. Depois desse prazo o código expira para você.</span><span data-lang="en">⚠️ You can only redeem the code within <b>48 hours of creating your account</b>. After that, the code expires for you.</span></div>
   </div>
 
   <div class="card">
-    <h2>O que é o Muse?</h2>
-    <p>O Muse é um assistente de IA que planeja viagens, organiza as suas finanças, cria posts e imagens, resume e-mails e muito mais — é só conversar com ele.</p>
-    <ul class="feats">
+    <h2 data-lang="pt" class="show">O que é o Muse?</h2>
+    <h2 data-lang="en">What is Muse?</h2>
+    <p data-lang="pt" class="show">O Muse é um assistente de IA que planeja viagens, organiza as suas finanças, cria posts e imagens, resume e-mails e muito mais — é só conversar com ele.</p>
+    <p data-lang="en">Muse is an AI assistant that plans trips, organizes your money, creates posts and images, summarizes emails and much more — just chat with it.</p>
+    <ul class="feats" data-lang="pt" class="show">
       <li>✈️ <b>Viagens:</b> roteiro, voos e hotéis planejados numa conversa</li>
       <li>💰 <b>Finanças:</b> organização do dinheiro sem planilha</li>
       <li>✍️ <b>Conteúdo:</b> posts, textos e imagens prontos para publicar</li>
       <li>📧 <b>E-mails:</b> resumo e organização da caixa de entrada</li>
+    </ul>
+    <ul class="feats" data-lang="en">
+      <li>✈️ <b>Travel:</b> itinerary, flights and hotels planned in one chat</li>
+      <li>💰 <b>Money:</b> organize your money without spreadsheets</li>
+      <li>✍️ <b>Content:</b> posts, texts and images ready to publish</li>
+      <li>📧 <b>Email:</b> summaries and inbox organization</li>
     </ul>
   </div>
 
@@ -82,15 +110,39 @@
     <a href="https://www.threads.com/@capitalatlas500" target="_blank" rel="noopener">Threads — @capitalatlas500</a>
   </div>
 
-  <p class="en">Get 1 billion free tokens on Muse with invite code <b>G6BXE1</b> — sign up at muse.ai/join and redeem within 48 hours.</p>
-
-  <footer>Capital Atlas — Finanças, viagens e curiosidades 🌍</footer>
+  <footer><span data-lang="pt" class="show">Capital Atlas — Finanças, viagens e curiosidades 🌍</span><span data-lang="en">Capital Atlas — Finance, travel and curiosities 🌍</span></footer>
 </div>
 <script>
+var copyLabels = { pt: 'Copiar código', en: 'Copy code' };
+var copiedLabels = { pt: 'Código copiado ✓', en: 'Code copied ✓' };
+var currentLang = 'pt';
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  var els = document.querySelectorAll('[data-lang]');
+  for (var i = 0; i < els.length; i++) {
+    if (els[i].getAttribute('data-lang') === lang) { els[i].classList.add('show'); }
+    else { els[i].classList.remove('show'); }
+  }
+  document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('copyBtn').innerText = copyLabels[lang];
+  try { localStorage.setItem('atlas-lang', lang); } catch(e) {}
+}
+(function initLang() {
+  var saved = null;
+  try { saved = localStorage.getItem('atlas-lang'); } catch(e) {}
+  var lang = saved;
+  if (!lang) {
+    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    lang = nav.indexOf('pt') === 0 ? 'pt' : 'en';
+  }
+  setLang(lang);
+})();
 function copyCode() {
   var code = document.getElementById('code').innerText;
   var btn = document.getElementById('copyBtn');
-  function done() { btn.innerText = 'Código copiado ✓'; setTimeout(function(){ btn.innerText = 'Copiar código'; }, 2000); }
+  function done() { btn.innerText = copiedLabels[currentLang]; setTimeout(function(){ btn.innerText = copyLabels[currentLang]; }, 2000); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
   } else { fallback(); }
