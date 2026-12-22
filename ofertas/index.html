@@ -18,7 +18,7 @@
   header p{font-size:14px;color:#cfd8e6;line-height:1.5}
   .disclosure{margin:14px 2px 4px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center}
   .disclosure b{color:var(--navy)}
-  .card{background:#fff;border-radius:18px;margin-top:16px;overflow:hidden;box-shadow:0 4px 14px rgba(20,24,31,.10)}
+  .card{scroll-margin-top:16px;background:#fff;border-radius:18px;margin-top:16px;overflow:hidden;box-shadow:0 4px 14px rgba(20,24,31,.10)}
   .card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:top center;background:#fff}
   .card.mp img{aspect-ratio:4/5;object-fit:contain}
   .body{padding:16px 18px 18px}
@@ -34,7 +34,7 @@
   .cta{display:block;margin-top:14px;background:var(--navy);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:12px}
   .cta:active{background:#12325e}
   .checked{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:right}
-  .coupon{background:linear-gradient(135deg,var(--navy) 60%,#12325e);color:#fff;border-radius:18px;margin-top:16px;padding:20px 18px;text-align:center;box-shadow:0 6px 20px rgba(11,35,65,.25);border:2px dashed var(--gold)}
+  .coupon{scroll-margin-top:16px;background:linear-gradient(135deg,var(--navy) 60%,#12325e);color:#fff;border-radius:18px;margin-top:16px;padding:20px 18px;text-align:center;box-shadow:0 6px 20px rgba(11,35,65,.25);border:2px dashed var(--gold)}
   .coupon .badge{background:var(--gold);color:var(--navy)}
   .coupon h2{font-size:24px;margin:10px 0 4px}
   .coupon .code{display:block;background:#fff;color:var(--navy);font-size:30px;font-weight:800;letter-spacing:2px;padding:12px 8px;border-radius:12px;margin:12px 0;user-select:all;-webkit-user-select:all}
@@ -56,7 +56,7 @@
   <p class="disclosure"><b>#publi</b> — Links de afiliado e indicação: ganho comissão ou recompensa se você comprar ou abrir conta por eles, <b>sem custo extra para você</b>. Preços e benefícios das datas indicadas em cada card; podem mudar.</p>
 
   <!-- Cupom da comunidade -->
-  <div class="coupon">
+  <div class="coupon" id="cupom">
     <span class="badge today">Cupom da comunidade 🎟️</span>
     <h2>+15% OFF com o cupom</h2>
     <span class="code">OFERTASAQUI</span>
@@ -65,7 +65,7 @@
   </div>
 
   <!-- Sofisa Direto -->
-  <div class="card mp">
+  <div class="card mp" id="sofisa">
     <img src="img/indicacao-sofisa-card-v1.png" alt="Sofisa Direto — R$ 150 para você">
     <div class="body">
       <span class="badge">Indique e ganhe</span>
@@ -79,7 +79,7 @@
   </div>
 
   <!-- PlayStation 5 -->
-  <div class="card">
+  <div class="card" id="ps5">
     <img src="img/oferta-ps5-foto-anuncio.png" alt="PlayStation 5 1TB Slim Disk Pacote Astro Bot e Gran Turismo 7">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -93,7 +93,7 @@
   </div>
 
   <!-- Roku Streaming Stick HD -->
-  <div class="card">
+  <div class="card" id="roku">
     <img src="img/oferta-roku-foto-anuncio.png" alt="Roku Streaming Stick HD com controle por voz">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -107,7 +107,7 @@
   </div>
 
   <!-- Smart TV LG 32 -->
-  <div class="card">
+  <div class="card" id="tv-lg">
     <img src="img/oferta-tv-lg-32-foto-anuncio.png" alt="Smart TV LG 32 polegadas HD LB650">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -121,7 +121,7 @@
   </div>
 
   <!-- Fone Soundcore P20i -->
-  <div class="card">
+  <div class="card" id="soundcore">
     <img src="img/oferta-fone-soundcore-p20i-foto-anuncio.png" alt="Fone de Ouvido Soundcore by Anker P20i preto">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -135,7 +135,7 @@
   </div>
 
   <!-- Whey Dark Lab -->
-  <div class="card">
+  <div class="card" id="whey">
     <img src="img/oferta-whey-dark-lab-foto-anuncio.png" alt="Whey Protein Concentrado Dark Lab 900g">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -149,7 +149,7 @@
   </div>
 
   <!-- Cafeteira Carneiri -->
-  <div class="card">
+  <div class="card" id="cafeteira">
     <img src="img/oferta-cafeteira-carneiri-foto-anuncio.png" alt="Cafeteira Italiana Carneiri">
     <div class="body">
       <span class="badge today">Oferta de hoje</span>
@@ -163,7 +163,7 @@
   </div>
 
   <!-- Kit Principia -->
-  <div class="card">
+  <div class="card" id="principia">
     <img src="img/oferta-kit-principia-foto-anuncio.png" alt="Kit Principia Primeira Rotina">
     <div class="body">
       <span class="badge">Oferta do dia</span>
@@ -177,7 +177,7 @@
   </div>
 
   <!-- Galaxy Fit 3 -->
-  <div class="card">
+  <div class="card" id="galaxy-fit3">
     <img src="img/oferta-galaxy-fit3-foto-anuncio.png" alt="Samsung Galaxy Fit 3 grafite">
     <div class="body">
       <span class="badge">Oferta do dia</span>
@@ -192,7 +192,7 @@
   </div>
 
   <!-- Barbeador Mondial -->
-  <div class="card">
+  <div class="card" id="barbeador">
     <img src="img/oferta-barbeador-mondial-bg03-foto-anuncio-v2.png" alt="Barbeador e Aparador Mondial Super Grooming BG-03">
     <div class="body">
       <span class="badge">Oferta do dia</span>
@@ -206,7 +206,7 @@
   </div>
 
   <!-- Mercado Pago -->
-  <div class="card mp">
+  <div class="card mp" id="mercado-pago">
     <img src="img/indicacao-mercado-pago-card-v2-identidade-mp.png" alt="Mercado Pago — R$ 20 de desconto no primeiro uso">
     <div class="body">
       <span class="badge">Indique e ganhe</span>
@@ -220,7 +220,7 @@
   </div>
 
   <!-- JBL Boombox 4 -->
-  <div class="card">
+  <div class="card" id="jbl">
     <img src="img/oferta-jbl-boombox4-foto-anuncio.png" alt="JBL Boombox 4">
     <div class="body">
       <span class="badge">Oferta do dia</span>
